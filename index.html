@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Carta | Restaurante La Fortuna</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Lato:wght@300;400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap">
   <style>
     :root {
       --color-primary: #2E2E2E;
@@ -20,10 +20,8 @@
       --color-card: #FFFFFF;
       --color-border: #D9D9D6;
       --color-border-light: #E6E6E3;
-      --font-display-zh: 'Noto Serif SC', serif;
-      --font-display-en: 'Playfair Display', serif;
-      --font-body-zh: 'Noto Sans SC', sans-serif;
-      --font-body-en: 'Lato', sans-serif;
+            --font-display-en: 'Playfair Display', serif;
+            --font-body-en: 'Lato', sans-serif;
       --radius-md: 8px;
       --shadow-sm: 0 1px 2px rgba(44,31,23,0.06);
       --shadow-md: 0 4px 16px rgba(44,31,23,0.08);
@@ -32,7 +30,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
-      font-family: var(--font-body-zh), var(--font-body-en), sans-serif;
+      font-family: var(--font-body-en), sans-serif;
       background: var(--color-bg); color: var(--color-text);
       line-height: 1.6; font-size: 15px; min-height: 100vh; position: relative;
     }
@@ -60,10 +58,6 @@
       display: flex; align-items: center; justify-content: center;
     }
     .logo-placeholder img { width: 100%; height: auto; display: block; }
-    .restaurant-name-zh {
-      font-family: var(--font-display-zh); font-size: 24px; font-weight: 700;
-      letter-spacing: 4px; margin-bottom: 4px; color: var(--color-ink);
-    }
     .restaurant-name-es {
       font-family: var(--font-display-en); font-size: 16px; font-weight: 400;
       font-style: italic; color: var(--color-text-secondary); letter-spacing: 1px; margin-bottom: 16px;
@@ -72,32 +66,11 @@
       font-size: 13px; font-weight: 400; line-height: 1.8; opacity: 1;
       max-width: 320px; margin: 0 auto; color: var(--color-text-secondary);
     }
-    .welcome-text .es {
-      font-family: var(--font-body-en); font-style: italic; opacity: 0.8;
-      display: block; margin-top: 2px;
-    }
     .hero-divider {
       display: flex; align-items: center; justify-content: center; gap: 12px; margin: 24px 0 0;
     }
     .hero-divider .line { width: 60px; height: 1px; background: var(--color-gold); opacity: 0.5; }
     .hero-divider .diamond { width: 6px; height: 6px; background: var(--color-gold); transform: rotate(45deg); opacity: 0.6; }
-    .lang-toggle {
-      position: sticky; top: 0; z-index: 100; background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border-light); padding: 10px 16px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    }
-    .lang-toggle-label { font-size: 12px; color: var(--color-text-secondary); margin-right: 4px; }
-    .lang-switch {
-      display: flex; background: var(--color-card); border: 1px solid var(--color-border);
-      border-radius: 20px; padding: 3px; gap: 2px;
-    }
-    .lang-btn {
-      border: none; background: transparent; padding: 6px 14px; font-size: 12px;
-      font-family: inherit; color: var(--color-text-secondary); border-radius: 16px;
-      cursor: pointer; transition: all 0.25s ease; white-space: nowrap;
-    }
-    .lang-btn.active { background: var(--color-primary); color: #fff; box-shadow: var(--shadow-sm); }
     .category-nav {
       position: sticky; top: 0; z-index: 99; background: var(--color-bg);
       border-bottom: 1px solid var(--color-border-light); padding: 10px 12px;
@@ -108,18 +81,15 @@
     .cat-nav-item {
       flex-shrink: 0; padding: 7px 14px; font-size: 13px; color: var(--color-text-secondary);
       background: var(--color-card); border: 1px solid var(--color-border); border-radius: 20px;
-      cursor: pointer; transition: all 0.25s ease; font-family: var(--font-body-zh);
+      cursor: pointer; transition: all 0.25s ease; font-family: var(--font-body-en);
       display: flex; align-items: center; gap: 6px;
     }
-    .cat-nav-item .cat-nav-es { font-family: var(--font-body-en); font-size: 11px; opacity: 0.7; font-style: italic; }
     .cat-nav-item.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
-    .cat-nav-item.active .cat-nav-es { opacity: 0.85; }
     .main-content { position: relative; z-index: 1; padding: 24px 16px 40px; max-width: 640px; margin: 0 auto; }
     .category-section { margin-bottom: 40px; scroll-margin-top: 60px; }
     .category-header { text-align: center; margin-bottom: 24px; }
     .category-title-wrap { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 8px; }
     .category-title-line { flex: 0 0 40px; height: 1px; background: var(--color-gold); opacity: 0.6; }
-    .category-title-zh { font-family: var(--font-display-zh); font-size: 22px; font-weight: 700; color: var(--color-ink); letter-spacing: 3px; }
     .category-title-es { font-family: var(--font-display-en); font-size: 22px; font-weight: 700; color: var(--color-ink); letter-spacing: 1px; }
     .category-subtitle { font-size: 12px; color: var(--color-text-secondary); font-weight: 400; margin-top: 4px; }
     .category-decor { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; }
@@ -140,7 +110,6 @@
     .dish-card:hover::before { opacity: 1; }
     .dish-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 4px; }
     .dish-names { flex: 1; min-width: 0; }
-    .dish-name-zh { font-family: var(--font-display-zh); font-size: 16px; font-weight: 600; color: var(--color-ink); line-height: 1.4; }
     .dish-name-es { font-family: var(--font-display-en); font-size: 16px; font-weight: 700; color: var(--color-ink); line-height: 1.35; }
     .dish-price { flex-shrink: 0; text-align: right; }
     .price-number { font-family: var(--font-display-en); font-size: 16px; font-weight: 700; color: var(--color-primary); line-height: 1.2; white-space: nowrap; }
@@ -152,24 +121,11 @@
     .dish-tag.spicy { background: rgba(184,57,46,0.1); color: #A9342A; }
     .dish-tag.veggie { background: rgba(46,139,87,0.1); color: #2E8B57; }
     .dish-tag.recommend { background: rgba(212,162,74,0.15); color: #B8860B; }
-    .lang-mode-bilingual .dish-name-es, .lang-mode-bilingual .dish-desc-es,
-    .lang-mode-bilingual .category-title-es, .lang-mode-bilingual .cat-nav-es,
-    .lang-mode-bilingual .restaurant-name-es, .lang-mode-bilingual .welcome-text .es { display: block; }
-    .lang-mode-zh .dish-name-es, .lang-mode-zh .dish-desc-es,
-    .lang-mode-zh .category-title-es, .lang-mode-zh .cat-nav-es,
-    .lang-mode-zh .restaurant-name-es, .lang-mode-zh .welcome-text .es { display: none; }
-    .lang-mode-es .dish-name-zh, .lang-mode-es .category-title-zh,
-    .lang-mode-es .cat-nav-item > span:first-child, .lang-mode-es .restaurant-name-zh,
-    .lang-mode-es .welcome-text .zh { display: none; }
-    .lang-mode-es .dish-desc-es { display: block; }
-    .lang-mode-es .dish-description > span:not(.dish-desc-es) { display: none; }
-    .lang-mode-es .dish-description .dish-desc-es { font-size: 12px; font-style: normal; opacity: 1; }
     .footer {
       position: relative; z-index: 1; background: var(--color-ink);
       color: rgba(255,255,255,0.92); padding: 40px 20px 28px; text-align: center;
     }
     .footer-logo { margin-bottom: 16px; }
-    .footer-logo .name-zh { font-family: var(--font-display-zh); font-size: 20px; font-weight: 600; color: #fff; letter-spacing: 3px; }
     .footer-logo .name-es { font-family: var(--font-display-en); font-style: italic; font-size: 14px; color: var(--color-gold-light); margin-top: 2px; }
     .footer-divider { width: 40px; height: 1px; background: var(--color-gold); margin: 16px auto; opacity: 0.5; }
     .footer-info { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; font-size: 13px; font-weight: 400; line-height: 1.7; }
@@ -187,12 +143,10 @@
     .footer-copyright { font-size: 11px; color: rgba(255,255,255,0.5); font-family: var(--font-body-en); }
     @media (min-width: 640px) {
       .hero { padding: 40px 20px 32px; }
-      .restaurant-name-zh { font-size: 34px; }
       .restaurant-name-es { font-size: 20px; }
       .welcome-text { font-size: 14px; max-width: 400px; }
       .main-content { padding: 32px 24px 48px; }
       .dish-card { padding: 16px 20px; }
-      .dish-name-zh { font-size: 17px; }
       .dish-name-es { font-size: 17px; }
       .price-number { font-size: 18px; }
       .dish-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -288,133 +242,133 @@
   <script>
     // Formato de precios: "3000 / 4000" para medio/entero, un solo numero para entero
     const menuData = [
-      { category:'arroz-frito', categoryZh:'炒饭', categoryEs:'Arroz Frito',
-        subtitleZh:'半份 / 整份 · Medio / Entero', subtitleEs:'Medio / Entero',
+      { category:'arroz-frito', categoryEs:'Arroz Frito',
+        subtitleEs:'Medio / Entero',
         dishes:[
-          { zh:'素食炒饭', es:'Arroz vegetariano', price:'₡3000 / 4000', descZh:'新鲜蔬菜炒制', descEs:'Arroz frito con verduras frescas', tags:[{text:'Vegetariano',type:'veggie'}] },
-          { zh:'招牌炒饭', es:'Arroz de la casa', price:'₡3700 / 4700', descZh:'火腿、鸡肉、烧肉、腊肠、虾仁', descEs:'Jamón, pollo, lechón, chorizo, camarón', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'广东炒饭', es:'Arroz cantones', price:'₡3000 / 4000', descZh:'经典广式炒饭', descEs:'Clásico arroz cantones', tags:[] },
-          { zh:'鸡虾炒饭', es:'Arroz con pollo y camarones', price:'₡3700 / 4700', descZh:'鸡肉与虾仁同炒', descEs:'Pollo y camarones', tags:[] },
-          { zh:'鸡肉炒饭', es:'Arroz con pollo', price:'₡3200 / 4200', descZh:'嫩滑鸡肉炒饭', descEs:'Tierno pollo', tags:[] },
-          { zh:'虾仁炒饭', es:'Arroz con camarones', price:'₡4100 / 5100', descZh:'鲜美虾仁炒饭', descEs:'Jugosos camarones', tags:[] },
-          { zh:'腊肠炒饭', es:'Arroz Frito con chorizo chino', price:'₡3500 / 4500', descZh:'中式腊肠香气四溢', descEs:'Chorizo chino', tags:[] },
-          { zh:'腊肠虾仁炒饭', es:'Arroz con chorizo chino y camarones', price:'₡4000 / 5000', descZh:'腊肠配虾仁', descEs:'Chorizo chino y camarones', tags:[] },
-          { zh:'腊肠鸡肉炒饭', es:'Arroz con chorizo chino y pollo', price:'₡3500 / 4500', descZh:'腊肠配鸡肉', descEs:'Chorizo chino y pollo', tags:[] },
-          { zh:'烧肉炒饭', es:'Arroz con lechón', price:'₡3300 / 4300', descZh:'脆皮烧肉炒饭', descEs:'Lechón crujiente', tags:[] },
-          { zh:'牛肉炒饭', es:'Arroz con carne de res', price:'₡4000 / 5000', descZh:'鲜嫩牛肉炒饭', descEs:'Tierna carne de res', tags:[] }
+          { es:'Arroz vegetariano', price:'₡3000 / 4000', descEs:'Arroz frito con verduras frescas', tags:[{text:'Vegetariano',type:'veggie'}] },
+          { es:'Arroz de la casa', price:'₡3700 / 4700', descEs:'Jamón, pollo, lechón, chorizo, camarón', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Arroz cantones', price:'₡3000 / 4000', descEs:'Clásico arroz cantones', tags:[] },
+          { es:'Arroz con pollo y camarones', price:'₡3700 / 4700', descEs:'Pollo y camarones', tags:[] },
+          { es:'Arroz con pollo', price:'₡3200 / 4200', descEs:'Tierno pollo', tags:[] },
+          { es:'Arroz con camarones', price:'₡4100 / 5100', descEs:'Jugosos camarones', tags:[] },
+          { es:'Arroz Frito con chorizo chino', price:'₡3500 / 4500', descEs:'Chorizo chino', tags:[] },
+          { es:'Arroz con chorizo chino y camarones', price:'₡4000 / 5000', descEs:'Chorizo chino y camarones', tags:[] },
+          { es:'Arroz con chorizo chino y pollo', price:'₡3500 / 4500', descEs:'Chorizo chino y pollo', tags:[] },
+          { es:'Arroz con lechón', price:'₡3300 / 4300', descEs:'Lechón crujiente', tags:[] },
+          { es:'Arroz con carne de res', price:'₡4000 / 5000', descEs:'Tierna carne de res', tags:[] }
         ]},
-      { category:'arroz-salsa', categoryZh:'酱汁饭', categoryEs:'Arroz en Salsa',
-        subtitleZh:'半份 / 整份 · Medio / Entero', subtitleEs:'Medio / Entero',
+      { category:'arroz-salsa', categoryEs:'Arroz en Salsa',
+        subtitleEs:'Medio / Entero',
         dishes:[
-          { zh:'酱汁鸡虾蔬菜烩饭', es:'Arroz blanco con pollo camarón y verduras en salsa', price:'₡3700 / 4700', descZh:'白饭配鸡肉虾仁蔬菜酱汁', descEs:'Pollo, camarón y verduras en salsa', tags:[] },
-          { zh:'酱汁牛肉蔬菜烩饭', es:'Arroz blanco con carne de res verduras en salsa', price:'₡4000 / 5000', descZh:'白饭配牛肉蔬菜酱汁', descEs:'Carne de res y verduras en salsa', tags:[] },
-          { zh:'酱汁鸡肉蔬菜烩饭', es:'Arroz blanco con pollo verduras en salsa', price:'₡3200 / 4200', descZh:'白饭配鸡肉蔬菜酱汁', descEs:'Pollo y verduras en salsa', tags:[] },
-          { zh:'酱汁虾仁蔬菜烩饭', es:'Arroz blanco con camarones y verduras en salsa', price:'₡4100 / 5100', descZh:'白饭配虾仁蔬菜酱汁', descEs:'Camarones y verduras en salsa', tags:[] },
-          { zh:'咖喱鸡肉土豆烩饭', es:'Arroz blanco con pollo y papas en salsa curry', price:'₡3100 / 4100', descZh:'咖喱酱汁配鸡肉土豆', descEs:'Pollo y papas en salsa curry', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'咖喱牛肉土豆烩饭', es:'Arroz blanco con carne de res y papas en salsa curry', price:'₡4200 / 5200', descZh:'咖喱酱汁配牛肉土豆', descEs:'Carne de res y papas en salsa curry', tags:[] }
+          { es:'Arroz blanco con pollo camarón y verduras en salsa', price:'₡3700 / 4700', descEs:'Pollo, camarón y verduras en salsa', tags:[] },
+          { es:'Arroz blanco con carne de res verduras en salsa', price:'₡4000 / 5000', descEs:'Carne de res y verduras en salsa', tags:[] },
+          { es:'Arroz blanco con pollo verduras en salsa', price:'₡3200 / 4200', descEs:'Pollo y verduras en salsa', tags:[] },
+          { es:'Arroz blanco con camarones y verduras en salsa', price:'₡4100 / 5100', descEs:'Camarones y verduras en salsa', tags:[] },
+          { es:'Arroz blanco con pollo y papas en salsa curry', price:'₡3100 / 4100', descEs:'Pollo y papas en salsa curry', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Arroz blanco con carne de res y papas en salsa curry', price:'₡4200 / 5200', descEs:'Carne de res y papas en salsa curry', tags:[] }
         ]},
-      { category:'chop-suey-salsa', categoryZh:'酱汁杂碎', categoryEs:'Chop Suey en Salsa',
-        subtitleZh:'半份 / 整份 · Medio / Entero', subtitleEs:'Medio / Entero',
+      { category:'chop-suey-salsa', categoryEs:'Chop Suey en Salsa',
+        subtitleEs:'Medio / Entero',
         dishes:[
-          { zh:'招牌酱汁杂碎', es:'Chop suey de la casa en salsa', price:'₡3700 / 4700', descZh:'招牌配方酱汁杂碎', descEs:'Receta de la casa', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'酱汁杂碎', es:'Chop suey en salsa', price:'₡3000 / 4000', descZh:'经典酱汁杂碎', descEs:'Clásico chop suey en salsa', tags:[] },
-          { zh:'酱汁鸡肉杂碎', es:'Chop suey con pollo y verduras en salsa', price:'₡3200 / 4200', descZh:'鸡肉蔬菜酱汁杂碎', descEs:'Pollo y verduras en salsa', tags:[] },
-          { zh:'酱汁牛肉杂碎', es:'Chop suey con carne de res y verduras en salsa', price:'₡4000 / 5000', descZh:'牛肉蔬菜酱汁杂碎', descEs:'Carne de res y verduras en salsa', tags:[] },
-          { zh:'酱汁烧肉杂碎', es:'Chop suey con lechón y verduras en salsa', price:'₡3300 / 4300', descZh:'烧肉蔬菜酱汁杂碎', descEs:'Lechón y verduras en salsa', tags:[] },
-          { zh:'酱汁虾仁杂碎', es:'Chop suey con camarón y verduras en salsa', price:'₡4100 / 5100', descZh:'虾仁蔬菜酱汁杂碎', descEs:'Camarón y verduras en salsa', tags:[] }
+          { es:'Chop suey de la casa en salsa', price:'₡3700 / 4700', descEs:'Receta de la casa', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Chop suey en salsa', price:'₡3000 / 4000', descEs:'Clásico chop suey en salsa', tags:[] },
+          { es:'Chop suey con pollo y verduras en salsa', price:'₡3200 / 4200', descEs:'Pollo y verduras en salsa', tags:[] },
+          { es:'Chop suey con carne de res y verduras en salsa', price:'₡4000 / 5000', descEs:'Carne de res y verduras en salsa', tags:[] },
+          { es:'Chop suey con lechón y verduras en salsa', price:'₡3300 / 4300', descEs:'Lechón y verduras en salsa', tags:[] },
+          { es:'Chop suey con camarón y verduras en salsa', price:'₡4100 / 5100', descEs:'Camarón y verduras en salsa', tags:[] }
         ]},
-      { category:'chop-suey-seco', categoryZh:'干炒杂碎', categoryEs:'Chop Suey Seco',
-        subtitleZh:'半份 / 整份 · Medio / Entero', subtitleEs:'Medio / Entero',
+      { category:'chop-suey-seco', categoryEs:'Chop Suey Seco',
+        subtitleEs:'Medio / Entero',
         dishes:[
-          { zh:'干炒杂碎', es:'Chop suey seco', price:'₡3500 / 4500', descZh:'经典干炒杂碎', descEs:'Clásico chop suey seco', tags:[] },
-          { zh:'招牌干炒杂碎', es:'Chop suey seco de la casa', price:'₡4200 / 5200', descZh:'招牌配方干炒杂碎', descEs:'Receta de la casa', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'干炒鸡肉杂碎', es:'Chop suey seco con pollo', price:'₡4000 / 5000', descZh:'鸡肉干炒杂碎', descEs:'Con pollo', tags:[] },
-          { zh:'干炒虾仁杂碎', es:'Chop suey seco con camarón', price:'₡4700 / 5700', descZh:'虾仁干炒杂碎', descEs:'Con camarón', tags:[] },
-          { zh:'干炒烧肉杂碎', es:'Chop suey seco con lechón', price:'₡3800 / 4800', descZh:'烧肉干炒杂碎', descEs:'Con lechón', tags:[] },
-          { zh:'干炒牛肉杂碎', es:'Chop suey seco con carne de res', price:'₡4600 / 5600', descZh:'牛肉干炒杂碎', descEs:'Con carne de res', tags:[] },
-          { zh:'干炒腊肠杂碎', es:'Chop suey seco con chorizo chino', price:'₡4200 / 5200', descZh:'中式腊肠干炒杂碎', descEs:'Con chorizo chino', tags:[] }
+          { es:'Chop suey seco', price:'₡3500 / 4500', descEs:'Clásico chop suey seco', tags:[] },
+          { es:'Chop suey seco de la casa', price:'₡4200 / 5200', descEs:'Receta de la casa', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Chop suey seco con pollo', price:'₡4000 / 5000', descEs:'Con pollo', tags:[] },
+          { es:'Chop suey seco con camarón', price:'₡4700 / 5700', descEs:'Con camarón', tags:[] },
+          { es:'Chop suey seco con lechón', price:'₡3800 / 4800', descEs:'Con lechón', tags:[] },
+          { es:'Chop suey seco con carne de res', price:'₡4600 / 5600', descEs:'Con carne de res', tags:[] },
+          { es:'Chop suey seco con chorizo chino', price:'₡4200 / 5200', descEs:'Con chorizo chino', tags:[] }
         ]},
-      { category:'chop-mein', categoryZh:'炒面', categoryEs:'Chop Mein',
-        subtitleZh:'半份 / 整份 · Medio / Entero', subtitleEs:'Medio / Entero',
+      { category:'chop-mein', categoryEs:'Chop Mein',
+        subtitleEs:'Medio / Entero',
         dishes:[
-          { zh:'招牌炒面', es:'Chop mein de la casa', price:'₡3800 / 4800', descZh:'招牌配方炒面', descEs:'Receta de la casa', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'鸡肉炒面', es:'Chop mein con pollo', price:'₡4000 / 5000', descZh:'嫩滑鸡肉炒面', descEs:'Con pollo', tags:[] },
-          { zh:'虾仁炒面', es:'Chop mein con camarón', price:'₡4600 / 5600', descZh:'鲜美虾仁炒面', descEs:'Con camarón', tags:[] }
+          { es:'Chop mein de la casa', price:'₡3800 / 4800', descEs:'Receta de la casa', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Chop mein con pollo', price:'₡4000 / 5000', descEs:'Con pollo', tags:[] },
+          { es:'Chop mein con camarón', price:'₡4600 / 5600', descEs:'Con camarón', tags:[] }
         ]},
-      { category:'sopas', categoryZh:'汤品', categoryEs:'Sopas',
-        subtitleZh:'整份 · Entero', subtitleEs:'Entero',
+      { category:'sopas', categoryEs:'Sopas',
+        subtitleEs:'Entero',
         dishes:[
-          { zh:'蛋花汤', es:'Consomé con huevo', price:'₡3400', descZh:'清爽蛋花汤', descEs:'Claro consomé con huevo', tags:[] },
-          { zh:'鸡汤', es:'Sopa de pollo', price:'₡4000', descZh:'滋补鸡汤', descEs:'Reconfortante sopa de pollo', tags:[] },
-          { zh:'牛肉汤', es:'Sopa de carne de res', price:'₡4900', descZh:'浓郁牛肉汤', descEs:'Sustanciosa sopa de res', tags:[] },
-          { zh:'招牌汤', es:'Sopa de la casa', price:'₡4700', descZh:'招牌配方汤品', descEs:'Receta de la casa', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'虾仁汤', es:'Sopa de camarón', price:'₡5100', descZh:'鲜美虾仁汤', descEs:'Deliciosa sopa de camarón', tags:[] }
+          { es:'Consomé con huevo', price:'₡3400', descEs:'Claro consomé con huevo', tags:[] },
+          { es:'Sopa de pollo', price:'₡4000', descEs:'Reconfortante sopa de pollo', tags:[] },
+          { es:'Sopa de carne de res', price:'₡4900', descEs:'Sustanciosa sopa de res', tags:[] },
+          { es:'Sopa de la casa', price:'₡4700', descEs:'Receta de la casa', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Sopa de camarón', price:'₡5100', descEs:'Deliciosa sopa de camarón', tags:[] }
         ]},
-      { category:'wan-tan', categoryZh:'云吞', categoryEs:'Wan Tan',
-        subtitleZh:'5个 / 8个 · 5 u / 8 u', subtitleEs:'5 u / 8 u',
+      { category:'wan-tan', categoryEs:'Wan Tan',
+        subtitleEs:'5 u / 8 u',
         dishes:[
-          { zh:'鸡肉云吞汤', es:'Sopa de Wan tan relleno con pollo', price:'₡3900 / 4900', descZh:'鸡肉馅云吞汤（5个/8个）', descEs:'Relleno de pollo (5 u / 8 u)', tags:[] },
-          { zh:'炸鸡肉云吞', es:'Wan tan Frito relleno con pollo', price:'₡3500 / 4300', descZh:'酥脆炸鸡肉云吞（5个/8个）', descEs:'Frito relleno de pollo (5 u / 8 u)', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'炸虾仁云吞', es:'Wan tan Frito relleno con camarón', price:'₡3700 / 4500', descZh:'酥脆炸虾仁云吞（5个/8个）', descEs:'Frito relleno de camarón (5 u / 8 u)', tags:[] }
+          { es:'Sopa de Wan tan relleno con pollo', price:'₡3900 / 4900', descEs:'Relleno de pollo (5 u / 8 u)', tags:[] },
+          { es:'Wan tan Frito relleno con pollo', price:'₡3500 / 4300', descEs:'Frito relleno de pollo (5 u / 8 u)', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Wan tan Frito relleno con camarón', price:'₡3700 / 4500', descEs:'Frito relleno de camarón (5 u / 8 u)', tags:[] }
         ]},
-      { category:'casados', categoryZh:'套餐饭', categoryEs:'Casados',
-        subtitleZh:'含沙拉、薯条、广东炒饭、饮料354ml', subtitleEs:'Incluye ensalada, papas, cantones, bebida 354ml',
+      { category:'casados', categoryEs:'Casados',
+        subtitleEs:'Incluye ensalada, papas, cantones, bebida 354ml',
         dishes:[
-          { zh:'炸虾套餐饭', es:'Casado con camarón Frito empanizado', price:'₡5000', descZh:'炸虾配沙拉、薯条、广东炒饭、饮料', descEs:'Camarón frito empanizado', tags:[] },
-          { zh:'炸鸡套餐饭', es:'Casado con carne de pollo empanizado', price:'₡5000', descZh:'炸鸡配沙拉、薯条、广东炒饭、饮料', descEs:'Pollo empanizado', tags:[] },
-          { zh:'炸猪排套餐饭', es:'Casado con chuleta Frito empanizado', price:'₡5000', descZh:'炸猪排配沙拉、薯条、广东炒饭、饮料', descEs:'Chuleta frita empanizada', tags:[] },
-          { zh:'中式套餐饭', es:'Casado chino', price:'₡5200', descZh:'广东炒饭+酱汁杂碎+饮料', descEs:'Cantones, chop suey en salsa, bebida', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'炸鱼套餐饭', es:'Casado con Pescado Frito empanizado', price:'₡5000', descZh:'炸鱼配沙拉、薯条、广东炒饭、饮料', descEs:'Pescado frito empanizado', tags:[] },
-          { zh:'中式卷饼套餐饭', es:'Casado con Taco chino', price:'₡5000', descZh:'中式卷饼配沙拉、薯条、广东炒饭、饮料', descEs:'Taco chino', tags:[] }
+          { es:'Casado con camarón Frito empanizado', price:'₡5000', descEs:'Camarón frito empanizado', tags:[] },
+          { es:'Casado con carne de pollo empanizado', price:'₡5000', descEs:'Pollo empanizado', tags:[] },
+          { es:'Casado con chuleta Frito empanizado', price:'₡5000', descEs:'Chuleta frita empanizada', tags:[] },
+          { es:'Casado chino', price:'₡5200', descEs:'Cantones, chop suey en salsa, bebida', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Casado con Pescado Frito empanizado', price:'₡5000', descEs:'Pescado frito empanizado', tags:[] },
+          { es:'Casado con Taco chino', price:'₡5000', descEs:'Taco chino', tags:[] }
         ]},
-      { category:'especiales', categoryZh:'特色菜', categoryEs:'Platos Especiales',
-        subtitleZh:'附米饭或薯条及饮料', subtitleEs:'Incluye arroz/papas y bebida',
+      { category:'especiales', categoryEs:'Platos Especiales',
+        subtitleEs:'Incluye arroz/papas y bebida',
         dishes:[
-          { zh:'蚝油鸡肉蔬菜', es:'Pollo con Vegetales en salsa ostión', price:'₡4800', descZh:'蚝油酱汁鸡肉蔬菜，配白饭+饮料', descEs:'Salsa ostión, arroz blanco y bebida', tags:[] },
-          { zh:'蚝油牛肉蔬菜', es:'Carne de Res con Vegetales en salsa ostión', price:'₡4800', descZh:'蚝油酱汁牛肉蔬菜，配白饭+饮料', descEs:'Salsa ostión, arroz blanco y bebida', tags:[] },
-          { zh:'蚝油虾仁蔬菜', es:'Camarones con Vegetales en salsa ostión', price:'₡4800', descZh:'蚝油酱汁虾仁蔬菜（15只），配白饭+饮料', descEs:'15 camarones, arroz blanco y bebida', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'糖醋鸡肉', es:'Pollo en salsa Agridulce', price:'₡4900', descZh:'酸甜酱汁鸡肉，配薯条+饮料', descEs:'Salsa agridulce, papas fritas y bebida', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'炸虾仁', es:'Camarones Fritos empanizado', price:'₡5000', descZh:'酥脆炸虾仁（15只），配沙拉+薯条+饮料', descEs:'15 camarones empanizados, ensalada, papas y bebida', tags:[] },
-          { zh:'蒜香虾仁', es:'Camarones Fritos al Ajillo', price:'₡5000', descZh:'蒜香虾仁（15只），配沙拉+薯条+饮料', descEs:'15 camarones al ajillo, ensalada, papas y bebida', tags:[] },
-          { zh:'茄汁虾仁', es:'Camarones Fritos en salsa tomate', price:'₡5000', descZh:'番茄酱汁虾仁（15只），配沙拉+薯条+饮料', descEs:'15 camarones en salsa tomate, ensalada, papas y bebida', tags:[] },
-          { zh:'特色酱汁鱼片', es:'Filete de pescado frito en salsa especial', price:'₡5000', descZh:'特色酱汁鱼片，配沙拉+薯条+饮料', descEs:'Salsa especial, ensalada, papas y bebida', tags:[] },
-          { zh:'炸鱼片', es:'Filete de pescado frito empanizado', price:'₡5000', descZh:'酥脆炸鱼片，配沙拉+薯条+饮料', descEs:'Empanizado, ensalada, papas y bebida', tags:[] }
+          { es:'Pollo con Vegetales en salsa ostión', price:'₡4800', descEs:'Salsa ostión, arroz blanco y bebida', tags:[] },
+          { es:'Carne de Res con Vegetales en salsa ostión', price:'₡4800', descEs:'Salsa ostión, arroz blanco y bebida', tags:[] },
+          { es:'Camarones con Vegetales en salsa ostión', price:'₡4800', descEs:'15 camarones, arroz blanco y bebida', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Pollo en salsa Agridulce', price:'₡4900', descEs:'Salsa agridulce, papas fritas y bebida', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'Camarones Fritos empanizado', price:'₡5000', descEs:'15 camarones empanizados, ensalada, papas y bebida', tags:[] },
+          { es:'Camarones Fritos al Ajillo', price:'₡5000', descEs:'15 camarones al ajillo, ensalada, papas y bebida', tags:[] },
+          { es:'Camarones Fritos en salsa tomate', price:'₡5000', descEs:'15 camarones en salsa tomate, ensalada, papas y bebida', tags:[] },
+          { es:'Filete de pescado frito en salsa especial', price:'₡5000', descEs:'Salsa especial, ensalada, papas y bebida', tags:[] },
+          { es:'Filete de pescado frito empanizado', price:'₡5000', descEs:'Empanizado, ensalada, papas y bebida', tags:[] }
         ]},
-      { category:'bocas', categoryZh:'小食', categoryEs:'Bocas',
-        subtitleZh:'开胃小食', subtitleEs:'Aperitivos',
+      { category:'bocas', categoryEs:'Bocas',
+        subtitleEs:'Aperitivos',
         dishes:[
-          { zh:'炸鱼小食', es:'Boca de Pescado Fritas', price:'₡2500', descZh:'罗非鱼排+薯条', descEs:'Filete de tilapia y papas fritas', tags:[] },
-          { zh:'广东炒饭小食', es:'Boca Cantones', price:'₡2500', descZh:'小份广东炒饭', descEs:'Porción pequeña de cantones', tags:[] },
-          { zh:'酱汁杂碎小食', es:'Boca Chop Suey en salsa', price:'₡2500', descZh:'小份酱汁杂碎', descEs:'Porción pequeña de chop suey en salsa', tags:[] },
-          { zh:'鸡肉炒饭小食', es:'Boca Arroz con Pollo', price:'₡2800', descZh:'小份鸡肉炒饭', descEs:'Porción pequeña de arroz con pollo', tags:[] },
-          { zh:'虾仁炒饭小食', es:'Boca Arroz con Camarón', price:'₡3000', descZh:'小份虾仁炒饭', descEs:'Porción pequeña de arroz con camarón', tags:[] },
-          { zh:'糖醋中式卷饼', es:'Taco Chino con Salsa Agridulce', price:'₡3400 / 4400', descZh:'3个 / 5个', descEs:'3 u / 5 u', tags:[{text:'推荐',type:'recommend'}] }
+          { es:'Boca de Pescado Fritas', price:'₡2500', descEs:'Filete de tilapia y papas fritas', tags:[] },
+          { es:'Boca Cantones', price:'₡2500', descEs:'Porción pequeña de cantones', tags:[] },
+          { es:'Boca Chop Suey en salsa', price:'₡2500', descEs:'Porción pequeña de chop suey en salsa', tags:[] },
+          { es:'Boca Arroz con Pollo', price:'₡2800', descEs:'Porción pequeña de arroz con pollo', tags:[] },
+          { es:'Boca Arroz con Camarón', price:'₡3000', descEs:'Porción pequeña de arroz con camarón', tags:[] },
+          { es:'Taco Chino con Salsa Agridulce', price:'₡3400 / 4400', descEs:'3 u / 5 u', tags:[{text:'Recomendado',type:'recommend'}] }
         ]},
-      { category:'papas-alas', categoryZh:'薯条鸡翅', categoryEs:'Papas y Alas',
-        subtitleZh:'薯条与鸡翅', subtitleEs:'Papas fritas y alas',
+      { category:'papas-alas', categoryEs:'Papas y Alas',
+        subtitleEs:'Papas fritas y alas',
         dishes:[
-          { zh:'大薯条', es:'Papas grandes', price:'₡3300', descZh:'大份薯条', descEs:'Porción grande', tags:[] },
-          { zh:'中薯条', es:'Papas Medianas', price:'₡2800', descZh:'中份薯条', descEs:'Porción mediana', tags:[] },
-          { zh:'小薯条', es:'Papas Pequeñas', price:'₡1800', descZh:'小份薯条', descEs:'Porción pequeña', tags:[] },
-          { zh:'鸡翅配薯条', es:'Promo de Alas con papas', price:'₡3300', descZh:'鸡翅配薯条', descEs:'Promo de Alas de pollo con papas fritas', tags:[{text:'推荐',type:'recommend'}] }
+          { es:'Papas grandes', price:'₡3300', descEs:'Porción grande', tags:[] },
+          { es:'Papas Medianas', price:'₡2800', descEs:'Porción mediana', tags:[] },
+          { es:'Papas Pequeñas', price:'₡1800', descEs:'Porción pequeña', tags:[] },
+          { es:'Promo de Alas con papas', price:'₡3300', descEs:'Promo de Alas de pollo con papas fritas', tags:[{text:'Recomendado',type:'recommend'}] }
         ]},
-      { category:'combos', categoryZh:'套餐', categoryEs:'Combos',
-        subtitleZh:'多人分享套餐', subtitleEs:'Combos para compartir',
+      { category:'combos', categoryEs:'Combos',
+        subtitleEs:'Combos para compartir',
         dishes:[
-          { zh:'C1) 双份广东炒饭套餐', es:'C1) Dos Entero Cantones y Bebidas Grande', price:'₡9800', descZh:'双份整份广东炒饭+大杯饮料', descEs:'2 enteros de cantones + bebida grande', tags:[] },
-          { zh:'C2 ) 炒饭+酱汁杂碎套餐', es:'C2) Entero Cantones + Entero Chop suey en salsa + Bebida Grande', price:'₡9800', descZh:'整份广东炒饭+整份酱汁杂碎+大杯饮料', descEs:'Cantones + chop suey en salsa + bebida grande', tags:[] },
-          { zh:'C3 ) 炒饭+干炒杂碎套餐', es:'C3 ) Entero Cantones + Entero Chop suey seco + Bebida Grande', price:'₡10500', descZh:'整份广东炒饭+整份干炒杂碎+大杯饮料', descEs:'Cantones + chop suey seco + bebida grande', tags:[] },
-          { zh:'C4 ) 双份炒饭+薯条套餐', es:'C4 ) Dos Entero Cantones + Papas Fritas Grandes + Bebidas Grandes', price:'₡13100', descZh:'双份整份广东炒饭+大薯条+大杯饮料', descEs:'2 cantones + papas grandes + bebidas grandes', tags:[] },
-          { zh:'C5 ) 炒饭+酱汁杂碎+薯条套餐', es:'C5) Entero Cantones + Entero Chop suey en salsa + Papas Grandes + Bebida Grande', price:'₡13100', descZh:'整份广东炒饭+整份酱汁杂碎+大薯条+大杯饮料', descEs:'Cantones + chop suey salsa + papas + bebida', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'C6 ) 炒饭+干炒杂碎+薯条套餐', es:'C6 ) Entero Cantones + Entero Chop suey seco + Papas Grandes + Bebida Grande', price:'₡13900', descZh:'整份广东炒饭+整份干炒杂碎+大薯条+大杯饮料', descEs:'Cantones + chop suey seco + papas + bebida', tags:[] }
+          { es:'C1) Dos Entero Cantones y Bebidas Grande', price:'₡9800', descEs:'2 enteros de cantones + bebida grande', tags:[] },
+          { es:'C2) Entero Cantones + Entero Chop suey en salsa + Bebida Grande', price:'₡9800', descEs:'Cantones + chop suey en salsa + bebida grande', tags:[] },
+          { es:'C3 ) Entero Cantones + Entero Chop suey seco + Bebida Grande', price:'₡10500', descEs:'Cantones + chop suey seco + bebida grande', tags:[] },
+          { es:'C4 ) Dos Entero Cantones + Papas Fritas Grandes + Bebidas Grandes', price:'₡13100', descEs:'2 cantones + papas grandes + bebidas grandes', tags:[] },
+          { es:'C5) Entero Cantones + Entero Chop suey en salsa + Papas Grandes + Bebida Grande', price:'₡13100', descEs:'Cantones + chop suey salsa + papas + bebida', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'C6 ) Entero Cantones + Entero Chop suey seco + Papas Grandes + Bebida Grande', price:'₡13900', descEs:'Cantones + chop suey seco + papas + bebida', tags:[] }
         ]},
-      { category:'personales', categoryZh:'个人套餐', categoryEs:'Platos Personales',
-        subtitleZh:'单人套餐', subtitleEs:'Para una persona',
+      { category:'personales', categoryEs:'Platos Personales',
+        subtitleEs:'Para una persona',
         dishes:[
-          { zh:'C7) 半份广东炒饭套餐', es:'C7) Medio Cantones y Bebida 354mL', price:'₡3800', descZh:'半份广东炒饭+饮料354ml', descEs:'Medio cantones + bebida 354mL', tags:[] },
-          { zh:'C8 ) 半份酱汁杂碎套餐', es:'C8 ) Medio Chop suey en salsa y Bebida 354mL', price:'₡3800', descZh:'半份酱汁杂碎+饮料354ml', descEs:'Medio chop suey en salsa + bebida 354mL', tags:[] },
-          { zh:'C9 ) 半份炒饭+薯条套餐', es:'C9) Medio Cantones + Papas Fritas + Bebida 354mL', price:'₡5000', descZh:'半份广东炒饭+薯条+饮料354ml', descEs:'Medio cantones + papas + bebida 354mL', tags:[{text:'推荐',type:'recommend'}] },
-          { zh:'C10) 半份干炒杂碎套餐', es:'C10) Medio Chop suey seco y Bebida 354mL', price:'₡4400', descZh:'半份干炒杂碎+饮料354ml', descEs:'Medio chop suey seco + bebida 354mL', tags:[] }
+          { es:'C7) Medio Cantones y Bebida 354mL', price:'₡3800', descEs:'Medio cantones + bebida 354mL', tags:[] },
+          { es:'C8 ) Medio Chop suey en salsa y Bebida 354mL', price:'₡3800', descEs:'Medio chop suey en salsa + bebida 354mL', tags:[] },
+          { es:'C9) Medio Cantones + Papas Fritas + Bebida 354mL', price:'₡5000', descEs:'Medio cantones + papas + bebida 354mL', tags:[{text:'Recomendado',type:'recommend'}] },
+          { es:'C10) Medio Chop suey seco y Bebida 354mL', price:'₡4400', descEs:'Medio chop suey seco + bebida 354mL', tags:[] }
         ]}
     ];
 
